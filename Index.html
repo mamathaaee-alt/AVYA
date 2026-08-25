@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AVYA Mega Tournaments</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#05070d;
+    color:white;
+}
+
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(5,7,13,.96);
+    border-bottom:1px solid #252a3a;
+    padding:14px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#ff7a00;
+}
+
+nav{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+nav button{
+    background:transparent;
+    color:#ddd;
+    border:0;
+    padding:10px 13px;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:8px;
+}
+
+nav button:hover{
+    background:#ff7a00;
+    color:white;
+}
+
+/* HERO */
+.hero{
+    min-height:520px;
+    display:flex;
+    align-items:center;
+    padding:60px 7%;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.55)),
+    radial-gradient(circle at 80% 30%,#ff790055,transparent 40%),
+    #0a0d16;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero small{
+    color:#ff8a00;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,90px);
+    line-height:.95;
+    margin:18px 0;
+}
+
+.hero h1 span{
+    color:#ff7900;
+}
+
+.hero p{
+    color:#b9becb;
+    font-size:18px;
+    line-height:1.6;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.primary,
+.secondary{
+    padding:14px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    border:0;
+}
+
+.primary{
+    background:#ff7900;
+    color:white;
+}
+
+.secondary{
+    background:#171c29;
+    color:white;
+    border:1px solid #353b4c;
+}
+
+/* SECTIONS */
+section{
+    padding:70px 6%;
+}
+
+.section-title{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.section-subtitle{
+    color:#9299aa;
+    margin-bottom:30px;
+}
+
+/* TOURNAMENT CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:linear-gradient(145deg,#111622,#090c14);
+    border:1px solid #242b3c;
+    border-radius:18px;
+    padding:25px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:#ff7900;
+}
+
+.card h3{
+    margin:12px 0;
+}
+
+.card p{
+    color:#999fad;
+    line-height:1.5;
+}
+
+.tournament-icon{
+    font-size:40px;
+}
+
+/* TABLE */
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+    background:#0c1019;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th{
+    background:#ff7900;
+    padding:15px;
+    text-align:center;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #242938;
+}
+
+tr:hover td{
+    background:#151b28;
+}
+
+.team-name{
+    text-align:left;
+    font-weight:bold;
+}
+
+/* TEAMS */
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+}
+
+.team{
+    background:#101520;
+    border:1px solid #283043;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.team-logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:#202738;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:900;
+}
+
+.team h3{
+    margin-top:15px;
+}
+
+.team button{
+    margin-top:15px;
+    padding:10px 18px;
+    border:0;
+    border-radius:8px;
+    background:#ff7900;
+    color:white;
+    cursor:pointer;
+}
+
+/* STATS */
+.stat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:#101520;
+    border-radius:18px;
+    padding:25px;
+    border:1px solid #252c3c;
+}
+
+.stat-number{
+    font-size:40px;
+    font-weight:900;
+    color:#ff7900;
+}
+
+.stat-label{
+    color:#9299aa;
+    margin-top:7px;
+}
+
+/* SQUADS */
+.squad{
+    background:#101520;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid #252c3c;
+}
+
+.player{
+    padding:12px;
+    border-bottom:1px solid #292f3d;
+    display:flex;
+    justify-content:space-between;
+}
+
+.role{
+    color:#ff8a00;
+}
+
+/* TROPHIES */
+.trophy-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.trophy{
+    text-align:center;
+    padding:30px;
+    border-radius:18px;
+    background:linear-gradient(145deg,#151a25,#0a0d14);
+    border:1px solid #303747;
+}
+
+.trophy-icon{
+    font-size:65px;
+}
+
+.trophy-count{
+    color:#ff7900;
+    font-size:35px;
+    font-weight:900;
+}
+
+/* FIXTURES */
+.fixture{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    background:#101520;
+    padding:22px;
+    margin-bottom:12px;
+    border-radius:14px;
+    border:1px solid #252c3c;
+}
+
+.vs{
+    color:#ff7900;
+    font-weight:900;
+}
+
+/* FOOTER */
+footer{
+    padding:40px 6%;
+    text-align:center;
+    background:#03050a;
+    color:#747b8b;
+    border-top:1px solid #202533;
+}
+
+footer strong{
+    color:#ff7900;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    nav button{
+        font-size:12px;
+        padding:8px;
+    }
+
+    .hero{
+        min-height:500px;
+        padding:50px 6%;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    section{
+        padding:55px 5%;
+    }
+
+    .fixture{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+AVYA<span>MEGA</span>
+</div>
+
+<nav>
+
+<button onclick="go('home')">HOME</button>
+<button onclick="go('tournaments')">TOURNAMENTS</button>
+<button onclick="go('points')">POINTS TABLE</button>
+<button onclick="go('teams')">TEAMS</button>
+<button onclick="go('stats')">STATS</button>
+<button onclick="go('squads')">SQUADS</button>
+<button onclick="go('trophies')">TROPHIES</button>
+<button onclick="go('fixtures')">FIXTURES</button>
+
+</nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section id="home" class="hero">
+
+<div class="hero-content">
+
+<small>THE HOME OF AVYA CRICKET</small>
+
+<h1>
+AVYA<br>
+<span>MEGA</span><br>
+TOURNAMENTS
+</h1>
+
+<p>
+Where rivalries become history, champions are created
+and every match becomes a memory.
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary" onclick="go('fixtures')">
+VIEW FIXTURES
+</button>
+
+<button class="secondary" onclick="go('teams')">
+EXPLORE TEAMS
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TOURNAMENTS -->
+
+<section id="tournaments">
+
+<h2 class="section-title">Tournaments</h2>
+
+<p class="section-subtitle">
+The three major AVYA competitions.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="tournament-icon">🏏</div>
+<h3>HPL</h3>
+<p>
+HPL — the high-intensity AVYA tournament featuring
+the biggest rivalries.
+</p>
+</div>
+
+<div class="card">
+<div class="tournament-icon">⚡</div>
+<h3>H20</h3>
+<p>
+Fast-paced cricket with huge moments and championship battles.
+</p>
+</div>
+
+<div class="card">
+<div class="tournament-icon">♾️</div>
+<h3>INFINITE LEAGUE</h3>
+<p>
+The ultimate long-format AVYA competition.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- POINTS TABLE -->
+
+<section id="points">
+
+<h2 class="section-title">Points Table</h2>
+
+<p class="section-subtitle">
+AVYA Mega Tournament standings.
+</p>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>POS</th>
+<th>TEAM</th>
+<th>MAT</th>
+<th>W</th>
+<th>L</th>
+<th>PTS</th>
+<th>NRR</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td class="team-name">Alpha Royals</td>
+<td>10</td>
+<td>8</td>
+<td>2</td>
+<td>16</td>
+<td>+2.14</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td class="team-name">Senior Legends</td>
+<td>10</td>
+<td>7</td>
+<td>3</td>
+<td>14</td>
+<td>+1.82</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td class="team-name">Young Warriors</td>
+<td>10</td>
+<td>6</td>
+<td>4</td>
+<td>12</td>
+<td>+1.21</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td class="team-name">Sunrisers A&V</td>
+<td>10</td>
+<td>5</td>
+<td>5</td>
+<td>10</td>
+<td>+0.48</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td class="team-name">Avenger Super Volts</td>
+<td>10</td>
+<td>2</td>
+<td>8</td>
+<td>4</td>
+<td>-1.30</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td class="team-name">A&Y Titans</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>-2.10</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- TEAMS -->
+
+<section id="teams">
+
+<h2 class="section-title">AVYA Teams</h2>
+
+<p class="section-subtitle">
+Six teams. One champion.
+</p>
+
+<div class="team-grid">
+
+<div class="team">
+<div class="team-logo">SRAV</div>
+<h3>Sunrisers A&V</h3>
+<button onclick="alert('Sunrisers A&V')">VIEW TEAM</button>
+</div>
+
+<div class="team">
+<div class="team-logo">AYT</div>
+<h3>A&Y Titans</h3>
+<button onclick="alert('A&Y Titans')">VIEW TEAM</button>
+</div>
+
+<div class="team">
+<div class="team-logo">SL</div>
+<h3>Senior Legends</h3>
+<button onclick="alert('Senior Legends')">VIEW TEAM</button>
+</div>
+
+<div class="team">
+<div class="team-logo">YW</div>
+<h3>Young Warriors</h3>
+<button onclick="alert('Young Warriors')">VIEW TEAM</button>
+</div>
+
+<div class="team">
+<div class="team-logo">AR</div>
+<h3>Alpha Royals</h3>
+<button onclick="alert('Alpha Royals')">VIEW TEAM</button>
+</div>
+
+<div class="team">
+<div class="team-logo">ASV</div>
+<h3>Avenger Super Volts</h3>
+<button onclick="alert('Avenger Super Volts')">VIEW TEAM</button>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section id="stats">
+
+<h2 class="section-title">Player Stats</h2>
+
+<p class="section-subtitle">
+AVYA's leading performers.
+</p>
+
+<div class="stat-grid">
+
+<div class="stat">
+<div class="stat-number">356</div>
