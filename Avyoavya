@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0,user-scalable=no">
+
+<title>AVYA Cricket</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#02050b;
+color:#fff;
+overflow-x:hidden;
+}
+
+button{
+border:0;
+cursor:pointer;
+color:#fff;
+font-weight:800;
+}
+
+.hidden{
+display:none!important;
+}
+
+/* ================================
+   MAIN APP
+================================ */
+
+#app{
+min-height:100vh;
+background:
+radial-gradient(circle at 50% 10%,#15253d 0,#050912 40%,#010205 100%);
+}
+
+.topbar{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 20px;
+background:rgba(2,5,11,.95);
+border-bottom:1px solid #273349;
+position:sticky;
+top:0;
+z-index:20;
+}
+
+.brand{
+font-size:25px;
+font-weight:1000;
+letter-spacing:2px;
+}
+
+.brand span{
+color:#ff7900;
+}
+
+.top-status{
+font-size:12px;
+color:#9ca8bd;
+}
+
+/* ================================
+   SCREENS
+================================ */
+
+.screen{
+min-height:calc(100vh - 70px);
+padding:25px;
+}
+
+.center{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+}
+
+.hero{
+max-width:850px;
+margin:auto;
+padding-top:60px;
+}
+
+.hero h1{
+font-size:clamp(48px,10vw,100px);
+line-height:.9;
+font-weight:1000;
+}
+
+.orange{
+color:#ff7900;
+}
+
+.hero p{
+margin-top:25px;
+color:#9da8ba;
+font-size:18px;
+line-height:1.6;
+}
+
+.menu-buttons{
+display:grid;
+grid-template-columns:repeat(2,minmax(150px,250px));
+gap:15px;
+margin-top:35px;
+justify-content:center;
+}
+
+.menu-btn{
+padding:18px;
+border-radius:14px;
+background:linear-gradient(135deg,#ff7900,#d94f00);
+box-shadow:0 8px 30px #ff790033;
+font-size:15px;
+}
+
+.menu-btn.secondary{
+background:#121a28;
+border:1px solid #344057;
+}
+
+/* ================================
+   TEAM SELECT
+================================ */
+
+.title{
+font-size:35px;
+font-weight:1000;
+margin-bottom:8px;
+}
+
+.subtitle{
+color:#8f9bb0;
+margin-bottom:25px;
+}
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+max-width:1000px;
+margin:auto;
+}
+
+.team-card{
+padding:25px 15px;
+border-radius:18px;
+background:linear-gradient(145deg,#111a29,#070b13);
+border:1px solid #28344b;
+text-align:center;
+transition:.2s;
+}
+
+.team-card:active{
+transform:scale(.96);
+}
+
+.team-logo{
+width:85px;
+height:85px;
+border-radius:50%;
+margin:0 auto 15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:1000;
+font-size:20px;
+background:#202c42;
+border:2px solid #58677f;
+}
+
+.team-card h3{
+font-size:17px;
+}
+
+.team-card p{
+font-size:12px;
+color:#8995a8;
+margin:7px 0 15px;
+}
+
+.select-team{
+padding:10px 18px;
+border-radius:9px;
+background:#ff7900;
+}
+
+/* ================================
+   TOSS
+================================ */
+
+.toss-box{
+max-width:600px;
+width:100%;
+margin:auto;
+background:#0c1320;
+border:1px solid #2b384e;
+padding:30px;
+border-radius:22px;
+text-align:center;
+}
+
+.coin{
+width:100px;
+height:100px;
+border-radius:50%;
+margin:25px auto;
+background:linear-gradient(145deg,#ffd76b,#b77900);
+border:6px solid #ffe39a;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+font-weight:1000;
+color:#563600;
+}
+
+.toss-buttons{
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.action{
+padding:14px 22px;
+border-radius:11px;
+background:#ff7900;
+}
+
+.action.dark{
+background:#1a2333;
+border:1px solid #35445c;
+}
+
+/* ================================
+   GAME
+================================ */
+
+#gameScreen{
+padding:0;
+background:#02050a;
+}
+
+.game-header{
+background:#080e18;
+padding:10px 14px;
+border-bottom:1px solid #28354a;
+}
+
+.score-main{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.score-team{
+font-size:15px;
+font-weight:1000;
+}
+
+.score{
+font-size:30px;
+font-weight:1000;
+}
+
+.score small{
+font-size:14px;
+color:#9aa6b9;
+}
+
+.target{
+font-size:12px;
+color:#ff9b4a;
+margin-top:3px;
+}
+
+.canvas-wrap{
+position:relative;
+width:100%;
+max-width:1100px;
+margin:auto;
+background:#07130b;
+}
+
+#gameCanvas{
+display:block;
+width:100%;
+height:auto;
+touch-action:none;
+}
+
+.commentary{
+background:#080e17;
+padding:12px 15px;
+border-top:1px solid #253146;
+border-bottom:1px solid #253146;
+font-size:13px;
+min-height:42px;
+}
+
+.controls{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+padding:10px;
+background:#050912;
+}
+
+.control{
+min-height:55px;
+border-radius:12px;
+background:#121b2b;
+border:1px solid #34435a;
+font-size:13px;
+}
+
+.control.hit{
+background:linear-gradient(135deg,#ff8500,#d84d00);
+}
+
+.control.bowl{
+background:#142c50;
+}
+
+.control:active{
+transform:scale(.94);
+}
+
+/* ================================
+   SCORECARD
+================================ */
+
+.scorecard{
+max-width:900px;
+margin:20px auto;
+background:#0b121e;
+border:1px solid #29374e;
+border-radius:18px;
+overflow:hidden;
+}
+
+.scorecard h3{
+padding:17px;
+background:#111c2c;
+}
+
+.score-row{
+display:flex;
+justify-content:space-between;
+padding:13px 17px;
+border-bottom:1px solid #202b3c;
+font-size:13px;
+}
+
+/* ================================
+   RESULT
+================================ */
+
+.result-box{
+max-width:600px;
+width:100%;
+background:#0c1421;
+border:1px solid #31405a;
+border-radius:25px;
+padding:40px 25px;
+text-align:center;
+box-shadow:0 20px 70px #000;
+}
+
+.trophy{
+font-size:80px;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+from{transform:translateY(0)}
+to{transform:translateY(-10px)}
+}
+
+.result-box h1{
+font-size:40px;
+margin:15px 0;
+}
+
+/* ================================
+   TOURNAMENT
+================================ */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+max-width:900px;
+margin:25px auto;
+}
+
+.info-card{
+padding:22px;
+border-radius:15px;
+background:#0c1420;
+border:1px solid #29364c;
+}
+
+.info-number{
+font-size:35px;
+font-weight:1000;
+color:#ff7900;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width:600px){
+
+.topbar{
+height:60px;
+padding:0 12px;
+}
+
+.brand{
+font-size:19px;
+}
+
+.screen{
+padding:18px 12px;
+}
+
+.menu-buttons{
+grid-template-columns:1fr 1fr;
+}
+
+.menu-btn{
+padding:15px 8px;
+font-size:12px;
+}
+
+.controls{
+grid-template-columns:repeat(2,1fr);
+}
+
+.control{
+min-height:58px;
+}
+
+.score{
+font-size:24px;
+}
+
+.title{
+font-size:28px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<header class="topbar">
+
+<div class="brand">
+AVYA<span>CRICKET</span>
+</div>
+
+<div class="top-status">
+MEGA CRICKET EXPERIENCE
+</div>
+
+</header>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section id="homeScreen" class="screen">
+
+<div class="hero center">
+
+<div style="font-size:13px;color:#ff7900;letter-spacing:4px;font-weight:900">
+AVYA MEGA TOURNAMENTS PRESENTS
+</div>
+
+<h1>
+AVYA<br>
+<span class="orange">CRICKET</span>
+</h1>
+
+<p>
+Build your innings. Control the bat. Attack the bowler.
+Defend your wicket. Become the AVYA champion.
+</p>
+
+<div class="menu-buttons">
+
+<button class="menu-btn"
+onclick="showTeamSelect()">
+🏏 PLAY MATCH
+</button>
+
+<button class="menu-btn secondary"
+onclick="showTournament()">
+🏆 TOURNAMENT
+</button>
+
+<button class="menu-btn secondary"
+onclick="showStats()">
+📊 STATS
+</button>
+
+<button class="menu-btn secondary"
+onclick="showTeams()">
+👕 TEAMS
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TEAM SELECT
+========================= -->
+
+<section id="teamScreen" class="screen hidden">
+
+<div class="center">
+
+<h2 class="title">SELECT YOUR TEAM</h2>
+
+<p class="subtitle">
+Choose your AVYA franchise
+</p>
+
+<div id="teamGrid" class="team-grid"></div>
+
+<button class="action dark"
+style="margin-top:25px"
+onclick="goHome()">
+← BACK
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TOSS
+========================= -->
+
+<section id="tossScreen" class="screen hidden">
+
+<div class="center">
+
+<div class="toss-box">
+
+<h2 class="title">MATCH TOSS</h2>
+
+<p id="tossText" class="subtitle">
+Choose Heads or Tails
+</p>
+
+<div id="coin" class="coin">
+?
+</div>
+
+<div class="toss-buttons">
+
+<button class="action"
+onclick="doToss('heads')">
+HEADS
+</button>
+
+<button class="action"
+onclick="doToss('tails')">
+TAILS
+</button>
+
+</div>
+
+<div id="tossChoice" style="margin-top:20px"></div>
+
+<div id="batBowl" class="hidden" style="margin-top:25px">
+
+<p style="color:#9aa6b8;margin-bottom:15px">
+You won the toss. Choose:
+</p>
+
+<button class="action"
+onclick="chooseBat()">
+🏏 BAT FIRST
+</button>
+
+<button class="action dark"
+onclick="chooseBowl()">
+🎯 BOWL FIRST
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     GAME
+========================= -->
+
+<section id="gameScreen" class="screen hidden">
+
+<div class="game-header">
+
+<div class="score-main">
+
+<div>
+<div id="battingTeam" class="score-team">
+TEAM
+</div>
+
+<div class="score">
+<span id="runs">0</span>/<span id="wickets">0</span>
+</div>
+
+<div id="targetText" class="target">
+20 overs
+</div>
+
+</div>
+
+<div style="text-align:right">
+
+<div style="font-size:12px;color:#8d99aa">
+OVERS
+</div>
+
+<div class="score">
+<span id="overs">0.0</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="canvas-wrap">
+
+<canvas id="gameCanvas"
+width="1100"
+height="610">
+</canvas>
+
+</div>
+
+
+<div id="commentary"
+class="commentary">
+Waiting for bowler...
+</div>
+
+
+<div class="controls">
+
+<button class="control bowl"
+onclick="bowl('yorker')">
+🎯 YORKER
+</button>
+
+<button class="control bowl"
+onclick="bowl('length')">
+🏏 LENGTH
+</button>
+
+<button class="control bowl"
+onclick="bowl('bouncer')">
+⬆️ BOUNCER
+</button>
+
+<button class="control bowl"
+onclick="bowl('wide')">
+↔️ WIDE
+</button>
+
+<button class="control hit"
+onclick="shot('defend')">
+🛡️ DEFEND
+</button>
+
+<button class="control hit"
+onclick="shot('drive')">
+🏏 DRIVE
+</button>
+
+<button class="control hit"
+onclick="shot('loft')">
+🚀 LOFT
+</button>
+
+<button class="control hit"
+onclick="shot('attack')">
+💥 ATTACK
+</button>
+
+</div>
+
+
+<div class="scorecard">
+
+<h3>
+CURRENT BATTERS
+</h3>
+
+<div class="score-row">
+<span id="strikerName">
+Batter 1
+</span>
+
+<span>
+<span id="strikerRuns">0</span>
+(<span id="strikerBalls">0</span>)
+</span>
+</div>
+
+<div class="score-row">
+<span id="nonStrikerName">
+Batter 2
+</span>
+
+<span>
+<span id="nonRuns">0</span>
+(<span id="nonBalls">0</span>)
+</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<section id="resultScreen"
+class="screen hidden">
+
+<div class="center">
+
+<div class="result-box">
+
+<div class="trophy">
+🏆
+</div>
+
+<div style="color:#ff7900;font-weight:900">
+MATCH RESULT
+</div>
+
+<h1 id="winnerText">
+WINNER
+</h1>
+
+<p id="resultDetails"
+style="color:#98a4b7;line-height:1.7">
+Match complete.
+</p>
+
+<button class="action"
+style="margin-top:25px"
+onclick="showTeamSelect()">
+PLAY AGAIN
+</button>
+
+<button class="action dark"
+style="margin-top:10px"
+onclick="goHome()">
+MAIN MENU
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TOURNAMENT
+========================= -->
+
+<section id="tournamentScreen" class="screen hidden">
+
+<div class="center">
+
+<h2 class="title">AVYA TOURNAMENT</h2>
+
+<p class="subtitle">
+Your road to the championship.
+</p>
+
+<div class="info-grid">
+
+<div class="info-card">
+<div class="info-number">6</div>
+Teams
+</div>
+
+<div class="info-card">
+<div class="info-number">15</div>
+Matches
+</div>
+
+<div class="info-card">
+<div class="info-number">1</div>
+Champion
+</div>
+
+<div class="info-card">
+<div class="info-number">∞</div>
+Glory
+</div>
+
+</div>
+
+<div class="scorecard">
+
+<h3>TEAMS</h3>
+
+<div id="tournamentTeams"></div>
+
+</div>
+
+<button class="action"
+onclick="showTeamSelect()">
+START TOURNAMENT
+</button>
+
+<button class="action dark"
+style="margin-top:10px"
+onclick="goHome()">
+BACK
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     STATS
+========================= -->
+
+<section id="statsScreen" class="screen hidden">
+
+<div class="center">
+
+<h2 class="title">AVYA STATS</h2>
+
+<p class="subtitle">
+Top performers
+</p>
+
+<div class="info-grid">
+
+<div class="info-card">
+<div class="info-number">356</div>
+Anvith Runs
+</div>
+
+<div class="info-card">
+<div class="info-number">321</div>
+Anish Runs
+</div>
+
+<div class="info-card">
+<div class="info-number">261</div>
+Vihaan Runs
+</div>
+
+<div class="info-card">
+<div class="info-number">236</div>
+Yuvan Runs
+</div>
+
+<div class="info-card">
+<div class="info-number">5</div>
+Anvith Wickets
+</div>
+
+<div class="info-card">
+<div class="info-number">5</div>
+Vihaan Wickets
+</div>
+
+</div>
+
+<button class="action"
+onclick="goHome()">
+BACK
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TEAMS
+========================= -->
+
+<section id="teamsScreen" class="screen hidden">
+
+<div class="center">
+
+<h2 class="title">AVYA TEAMS</h2>
+
+<p class="subtitle">
+The franchises
+</p>
+
+<div id="teamInfoGrid"
+class="team-grid">
+</div>
+
+<button class="action dark"
+style="margin-top:25px"
+onclick="goHome()">
+BACK
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   AVYA CRICKET GAME ENGINE
+===================================================== */
+
+
+/* =========================
+   TEAMS
+========================= */
+
+const teams = [
+
+{
+name:"Sunrisers A&V",
+short:"SRAV",
+color:"#ff7900",
+captain:"Anvith"
+},
+
+{
+name:"A&Y Titans",
+short:"AYT",
+color:"#1688ff",
+captain:"Yuvan"
+},
+
+{
+name:"Senior Legends",
+short:"SL",
+color:"#d92727",
+captain:"Anish"
+},
+
+{
+name:"Young Warriors",
+short:"YW",
+color:"#7b45ff",
+captain:"Yuvan"
+},
+
+{
+name:"Alpha Royals",
+short:"AR",
+color:"#ff7900",
+captain:"Anvith"
+},
+
+{
+name:"Avenger Super Volts",
+short:"ASV",
+color:"#ffd21a",
+captain:"Anish"
+}
+
+];
+
+
+/* =========================
+   PLAYERS
+========================= */
+
+const players = [
+"Anvith",
+"Anish",
+"Yuvan",
+"Vihaan"
+];
+
+
+/* =========================
+   GAME STATE
+========================= */
+
+let myTeam = null;
+let opponent = null;
+
+let innings = 1;
+
+let batting = true;
+
+let runs = 0;
+let wickets = 0;
+
+let balls = 0;
+
+let maxBalls = 120;
+
+let target = 0;
+
+let firstInningsScore = 0;
+
+let striker = {
+name:"Anvith",
+runs:0,
+balls:0
+};
+
+let nonStriker = {
+name:"Yuvan",
+runs:0,
+balls:0
+};
+
+let ballInProgress = false;
+
+let currentBall = null;
+
+let selectedShot = null;
+
+let gameOver = false;
+
+
+/* =========================
+   CANVAS
+========================= */
+
+const canvas =
+document.getElementById("gameCanvas");
+
+const ctx =
+canvas.getContext("2d");
+
+
+/* =========================
+   SCREEN MANAGEMENT
+========================= */
+
+function hideAll(){
+
+document.querySelectorAll(".screen")
+.forEach(x=>x.classList.add("hidden"));
+
+}
+
+function goHome(){
+
+hideAll();
+
+document.getElementById("homeScreen")
+.classList.remove("hidden");
+
+}
+
+function showTeamSelect(){
+
+hideAll();
+
+document.getElementById("teamScreen")
+.classList.remove("hidden");
+
+renderTeams();
+
+}
+
+function showTournament(){
+
+hideAll();
+
+document.getElementById("tournamentScreen")
+.classList.remove("hidden");
+
+renderTournament();
+
+}
+
+function showStats(){
+
+hideAll();
+
+document.getElementById("statsScreen")
+.classList.remove("hidden");
+
+}
+
+function showTeams(){
+
+hideAll();
+
+document.getElementById("teamsScreen")
+.classList.remove("hidden");
+
+renderTeamInfo();
+
+}
+
+
+/* =========================
+   RENDER TEAMS
+========================= */
+
+function renderTeams(){
+
+const grid =
+document.getElementById("teamGrid");
+
+grid.innerHTML="";
+
+teams.forEach((team,index)=>{
+
+const card=document.createElement("div");
+
+card.className="team-card";
+
+card.innerHTML=`
+
+<div class="team-logo"
+style="background:${team.color}">
+${team.short}
+</div>
+
+<h3>${team.name}</h3>
+
+<p>Captain: ${team.captain}</p>
+
+<button class="select-team"
+onclick="selectTeam(${index})">
+SELECT
+</button>
+
+`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+
+function renderTeamInfo(){
+
+const grid =
+document.getElementById("teamInfoGrid");
+
+grid.innerHTML="";
+
+teams.forEach(team=>{
+
+const card=document.createElement("div");
+
+card.className="team-card";
+
+card.innerHTML=`
+
+<div class="team-logo"
+style="background:${team.color}">
+${team.short}
+</div>
+
+<h3>${team.name}</h3>
+
+<p>Captain: ${team.captain}</p>
+
+`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+
+/* =========================
+   SELECT TEAM
+========================= */
+
+function selectTeam(index){
+
+myTeam=teams[index];
+
+let possible=
+teams.filter((_,i)=>i!==index);
+
+opponent=
+possible[Math.floor(Math.random()*possible.length)];
+
+startToss();
+
+}
+
+
+/* =========================
+   TOSS
+========================= */
+
+function startToss(){
+
+hideAll();
+
+document.getElementById("tossScreen")
+.classList.remove("hidden");
+
+document.getElementById("tossText")
+.innerText=
+`${myTeam.name} vs ${opponent.name}`;
+
+document.getElementById("coin").innerText="?";
+
+document.getElementById("batBowl")
+.classList.add("hidden");
+
+document.getElementById("tossChoice")
+.innerText="";
+
+}
+
+
+function doToss(choice){
+
+const result=
+Math.random()<.5?"heads":"tails";
+
+const coin=
+document.getElementById("coin");
+
+coin.innerText=
+result==="heads"?"H":"T";
+
+if(choice===result){
+
+document.getElementById("tossText")
+.innerText="YOU WON THE TOSS!";
+
+document.getElementById("tossChoice")
+.innerText=
+`You called ${choice.toUpperCase()}.`;
+
+document.getElementById("batBowl")
+.classList.remove("hidden");
+
+}else{
+
+document.getElementById("tossText")
+.innerText=
+`${opponent.name} won the toss.`;
+
+document.getElementById("tossChoice")
+.innerText=
+`${opponent.name} is deciding...`;
+
+setTimeout(()=>{
+
+if(Math.random()<.5){
+
+chooseBowl();
+
+}else{
+
+chooseBat();
+
+}
+
+},1200);
+
+}
+
+}
+
+
+/* =========================
+   CHOOSE BAT
+========================= */
+
+function chooseBat(){
+
+batting=true;
+
+startMatch();
+
+}
+
+
+/* =========================
+   CHOOSE BOWL
+========================= */
+
+function chooseBowl(){
+
+batting=false;
+
+startMatch();
+
+}
+
+
+/* =========================
+   START MATCH
+========================= */
+
+function startMatch(){
+
+innings=1;
